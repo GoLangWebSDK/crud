@@ -45,9 +45,12 @@ func (adapter *SQLite) Gorm() *gorm.DB {
 
 func (adapter *SQLite) open() gorm.Dialector {
 	var dsn string
+
+	dsn = adapter.config.DSN
+
 	if adapter.config.DSN == "" {
 		dsn = adapter.config.DBName
 	}
+
 	return sqlite.Open(dsn)
 }
-
